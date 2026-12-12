@@ -9,6 +9,7 @@ import adminCustomersRouter from "./customers";
 import adminInvoicesRouter from "./invoices";
 import adminUrgencyRouter from "./urgency";
 import adminClubRouter from "./club";
+import adminContactMessagesRouter from "./contact-messages";
 
 const adminRouter = express.Router();
 
@@ -22,5 +23,6 @@ adminRouter.use("/customers", adminCustomersRouter);
 adminRouter.use("/invoices", adminInvoicesRouter);
 adminRouter.use("/urgency", adminUrgencyRouter);
 adminRouter.use("/club", adminClubRouter);
+adminRouter.use("/contact-messages", adminContactMessagesRouter);
 
 export default adminRouter;

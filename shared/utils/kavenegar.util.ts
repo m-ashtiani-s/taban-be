@@ -1,8 +1,11 @@
 import axios from "axios";
 
-export async function sendOtpSms(receptor: string, token: number): Promise<void> {
+/**
+ * ارسال کد تایید با سرویس lookup کاوه‌نگار.
+ * template نام قالبی است که در پنل کاوه‌نگار ثبت شده؛ اگر داده نشود قالب ورود (KAVENEGAR_TEMPLATE) استفاده می‌شود.
+ */
+export async function sendOtpSms(receptor: string, token: number, template: string | undefined = process.env.KAVENEGAR_TEMPLATE): Promise<void> {
 	const apiKey = process.env.KAVENEGAR_API_KEY;
-	const template = process.env.KAVENEGAR_TEMPLATE;
 
 	try {
 		const response = await axios.get(`https://api.kavenegar.com/v1/${apiKey}/verify/lookup.json`, {
